@@ -37,5 +37,6 @@ Before opening a Pull Request, verify all six items locally:
    - Pure-Python kernel ELF/DTB/KMI/BTF analysis tools -> [`UniOHOS/gki-sdk`](https://github.com/UniOHOS/gki-sdk) (`MIT`)
    - Build CLI, JSON Schema, `fs-tools`, and `hotbind` harness -> [`UniOHOS/builder`](https://github.com/UniOHOS/builder) (`Apache-2.0`)
    - Device manifest (`devices/<vendor>/<codename>/device.yaml`) -> [`UniOHOS/devices`](https://github.com/UniOHOS/devices) (`Apache-2.0`)
+   - Optional standalone feature plugins (`plugins/<id>/`) -> [`UniOHOS/plugin`](https://github.com/UniOHOS/plugin) (per-plugin `LICENSE` under mere aggregation)
    - SoC-specific userland hardware adaptation & `profiles/<vendor>/<codename>/` -> `UniOHOS-Devices/<vendor>-<soc>-bsp` (`Apache-2.0`)
    - Pure-text `.dts`/`.dtsi`, kernel patches, and custom out-of-tree `.ko` C sources -> `UniOHOS-Devices/<vendor>-<soc>-kernel` (`GPL-2.0-only`)

@@ -4,6 +4,12 @@
 
 Organization-wide governance, open-source compliance policy, device porting guidelines, issue/PR templates, brand guidelines, and reusable CI hygiene workflows shared across **`UniOHOS`** and **`UniOHOS-Devices`**.
 
+> **Early Development & Compliance Sanitization Notice**
+>
+> UniOHOS is currently under **active early development**. Documentation, interfaces, and repository layouts may undergo major breaking changes and are **not yet considered stable**; please understand the risks before testing or relying on any component.
+>
+> For open-source license, trademark, and compliance reasons, parts of the code, configurations, and paths in these public repositories have been **sanitized, parameterized, or omitted**, and no proprietary firmware or non-public workarounds are included. Developers building on their own hardware will need to review the source and locally configure, revise, or supplement relevant sections to use them properly. Developers and device porters are warmly welcome to join via Issues, Discussions, and Pull Requests to improve the ecosystem together.
+
 > **Legal & Trademark Notice**
 >
 > **UniOHOS** is an independent, non-profit open-source community dedicated to OpenHarmony ecosystem porting and multi-platform hardware adaptation.

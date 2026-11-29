@@ -42,7 +42,7 @@
 
 To keep core platform repositories clean while enabling independent silicon and device teams to collaborate cleanly, UniOHOS uses a **Dual-Organization Structure**:
 
-1. **[`UniOHOS`](https://github.com/UniOHOS) (Core Platform Organization — 6 Fixed Repositories)**: Cross-silicon runtime, build & BYOF tooling, GKI kernel verification SDK, device registry, bilingual docs, and community policies.
+1. **[`UniOHOS`](https://github.com/UniOHOS) (Core Platform Organization — 7 Core & Plugin Repositories)**: Cross-silicon runtime, build & BYOF tooling, GKI kernel verification SDK, device registry, optional standalone plugin collection, bilingual docs, and community policies.
 2. **[`UniOHOS-Devices`](https://github.com/UniOHOS-Devices) (Device & Silicon Porting Organization)**: Dedicated per-silicon hardware adaptation (`<vendor>-<soc>-bsp`, `Apache-2.0`) and pure-source kernel/DeviceTree (`<vendor>-<soc>-kernel`, `GPL-2.0-only`) repositories managed by silicon maintainers. Sibling devices sharing one SoC share a single `bsp` (via `profiles/<vendor>/<codename>/`) and a single `kernel` (via per-device DeviceTrees) without branching.
 
 ---
@@ -62,11 +62,12 @@ To keep core platform repositories clean while enabling independent silicon and 
 | Repository | License | Role |
 | :--- | :--- | :--- |
 | [`UniOHOS/.github`](https://github.com/UniOHOS/.github) | `MIT` | Organization frontpage, compliance policy, porting guidelines, brand assets, templates, and shared CI. |
-| [`UniOHOS/docs`](https://github.com/UniOHOS/docs) | `CC-BY-4.0` | Bilingual VitePress documentation portal (`https://uniohos.github.io/docs/`). |
+| [`UniOHOS/docs`](https://github.com/UniOHOS/docs) | `CC-BY-4.0` | Bilingual VitePress documentation portal, porting guide, and architecture notes. |
 | [`UniOHOS/core`](https://github.com/UniOHOS/core) | `Apache-2.0` | Cross-platform core runtime, graphics bridges, and foundational system components. |
 | [`UniOHOS/builder`](https://github.com/UniOHOS/builder) | `Apache-2.0` | System build, local firmware synthesis, and device testing toolchain. |
 | [`UniOHOS/gki-sdk`](https://github.com/UniOHOS/gki-sdk) | `MIT` | Pure-Python GKI 6.x kernel ABI, KMI, KCFI, BTF, and DeviceTree verification toolkit. |
 | [`UniOHOS/devices`](https://github.com/UniOHOS/devices) | `Apache-2.0` | Supported device registry and declarative device configuration manifests. |
+| [`UniOHOS/plugin`](https://github.com/UniOHOS/plugin) | Multi-license | Optional standalone feature plugins aggregated with strict per-plugin license isolation. |
 
 Silicon-specific hardware adaptation (`*-bsp`) and kernel/DeviceTree (`*-kernel`) repositories are maintained separately under **[`UniOHOS-Devices`](https://github.com/UniOHOS-Devices)**, with per-device status and manifests indexed in [`UniOHOS/devices`](https://github.com/UniOHOS/devices). To propose a new silicon family or device port, review [`DEVICE-GUIDELINES.md`](https://github.com/UniOHOS/.github/blob/main/DEVICE-GUIDELINES.md) and open a **New Device Intake** issue in [`UniOHOS/.github`](https://github.com/UniOHOS/.github/issues).
 

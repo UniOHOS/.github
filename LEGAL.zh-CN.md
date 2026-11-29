@@ -16,8 +16,8 @@
 - **Git 源码仓库**：**`UniOHOS`** 与 **`UniOHOS-Devices`** 旗下任何代码仓库、分支与标签的受控文件必须全部为人类可读的 UTF-8 纯文本源码、声明式配置、文档或合法相对软链接；**严禁任何类型的二进制产物**（`.so`、`.ko`、`.img`、`.erofs`、`.hap`、`.apk`、`.ta`、`.bin`、`.fw`、`.dtb`、`.dtbo`、`.o`、`.a`、`.pyc`、`.ttf`、`.otf`、`.sdf`）进入 Git 历史。
 - **GitHub Releases 发布区**：严禁上传任何提取自商业设备或闭源 SDK 的专有二进制文件。Releases 仅允许托管**由公开纯开源源码经透明 CI 流水线编译、附带完整溯源清单与校验值**的 `Apache-2.0` / `MIT` 开源产物。
 
-### 2. `Apache-2.0` 与 `GPL-2.0-only` 许可证物理分仓隔离
-Linux 内核补丁、纯文本设备树（`.dts`/`.dtsi`）、衍生自 GPLv2 的内核级加速代码与自定义树外 `.ko` 内核模块 C 源码一律独立存放于 `UniOHOS-Devices/<厂商>-<芯片>-kernel`（`GPL-2.0-only`）仓库并完整保留原作者版权声明；独立开源用户态 `VDI`/`HDI`、`Sidecar` 与 `Hybris` 严格通过标准系统调用（`Linux-syscall-note` 边界）与内核解耦，独立存放于 `Apache-2.0` 仓库（`UniOHOS/core` 与 `UniOHOS-Devices/<厂商>-<芯片>-bsp`）。
+### 2. `Apache-2.0`、`GPL-2.0-only` 与独立插件的许可证物理隔离
+Linux 内核补丁、纯文本设备树（`.dts`/`.dtsi`）、衍生自 GPLv2 的内核级加速代码与自定义树外 `.ko` 内核模块 C 源码一律独立存放于 `UniOHOS-Devices/<厂商>-<芯片>-kernel`（`GPL-2.0-only`）仓库并完整保留原作者版权声明；独立开源用户态 `VDI`/`HDI`、`Sidecar` 与 `Hybris` 严格通过标准系统调用（`Linux-syscall-note` 边界）与内核解耦，独立存放于 `Apache-2.0` 仓库（`UniOHOS/core` 与 `UniOHOS-Devices/<厂商>-<芯片>-bsp`）。带有强著佐权或混合上游协议的可选扩展插件（如 `GPL-2.0-or-later` 的 `plugins/cb1-hdr`）统一归口于 [`UniOHOS/plugin`](https://github.com/UniOHOS/plugin)，按子目录独立编译为各自独立的动态库产物（符合 GPLv2 第 2 条单纯聚合原则），不与 `Apache-2.0` 仓库静态链接。
 
 ### 3. 合法设备与安全完整性底线
 本社区工程实践面向用户本人合法持有并解锁的设备。严禁提交商业应用商店鉴权伪造、云端激活锁绕过或提取 DRM 私钥的代码；生物识别与硬件密钥库一律执行硬件级 **`Fail-Closed`（失败即拒绝）**。

@@ -37,5 +37,6 @@ Signed-off-by: YourGitHubHandle <YourGitHubHandle@users.noreply.github.com>
    - 纯 Python 内核 ELF/DTB/KMI/BTF 离线校验工具 -> [`UniOHOS/gki-sdk`](https://github.com/UniOHOS/gki-sdk)（`MIT`）
    - 本地合成 CLI、Schema、`fs-tools` 与热调夹具 -> [`UniOHOS/builder`](https://github.com/UniOHOS/builder)（`Apache-2.0`）
    - 机型登记档案（`devices/<厂商>/<代号>/device.yaml`）-> [`UniOHOS/devices`](https://github.com/UniOHOS/devices)（`Apache-2.0`）
+   - 可选独立扩展插件（`plugins/<id>/`）-> [`UniOHOS/plugin`](https://github.com/UniOHOS/plugin)（按插件子目录独立协议单纯聚合）
    - 特定芯片硬件适配与板级配置 `profiles/<厂商>/<代号>/` -> `UniOHOS-Devices/<厂商>-<芯片>-bsp`（`Apache-2.0`）
    - 纯文本 `.dts`/`.dtsi`、内核补丁与自定义 `.ko` 内核模块 C 源码 -> `UniOHOS-Devices/<厂商>-<芯片>-kernel`（`GPL-2.0-only`）
