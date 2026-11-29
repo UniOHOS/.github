@@ -1,0 +1,25 @@
+name: "Bug Report (工程缺陷报告)"
+description: "Report a reproducible bug in UniOHOS or UniOHOS-Devices open-source code with sanitized logs (提交脱敏可复现缺陷报告)"
+title: "[Bug] <subsystem>: <concise summary>"
+labels: ["bug"]
+body:
+  - type: input
+    id: repo_and_device
+    attributes:
+      label: "Repository, Commit/Tag & Device / 所属仓库、版本标签与测试机型"
+      placeholder: "e.g., UniOHOS-Devices/xiaomi-xring-o1-bsp @ v0.1.0 on Xiaomi 15S Pro (dijun, Stage 4)"
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: "Minimal Reproducible Steps & Expected Behavior / 最小复现步骤与预期表现"
+    validations:
+      required: true
+  - type: textarea
+    id: sanitized_logs
+    attributes:
+      label: "Sanitized Logs (Zero SN/IMEI/MAC/Host Paths) / 已脱敏关键日志片段"
+      placeholder: "Paste relevant dmesg / hilog lines after masking all device identifiers..."
+    validations:
+      required: true

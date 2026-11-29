@@ -1,0 +1,11 @@
+**English** | [简体中文](SECURITY.zh-CN.md)
+
+# Security Policy
+
+## Scope & Hardware `Fail-Closed` Guarantee
+
+UniOHOS preserves Linux kernel memory protections (`KCFI`, `PAC/BTI`, `PAN`), mandatory access control (two-stage `SELinux Enforcing=1` with `neverallow == 0`), and hardware `Fail-Closed` behavior for biometrics and keystore (`HUKS` / `UserAuth` never return forged success tokens when hardware TEE verification is unavailable).
+
+## Reporting a Vulnerability
+
+Please report security bugs in UniOHOS or UniOHOS-Devices open-source code (e.g., IPC bounds checks, ZipSlip/path traversal in package tools, SELinux policy regressions, or accidental PII exposure) via **GitHub Private Vulnerability Reporting** on the affected repository.

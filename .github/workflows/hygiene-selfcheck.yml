@@ -1,0 +1,13 @@
+name: Organization Hygiene Self-Check
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  selfcheck:
+    uses: ./.github/workflows/reusable-hygiene-gate.yml

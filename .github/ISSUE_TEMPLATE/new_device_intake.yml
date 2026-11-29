@@ -1,0 +1,45 @@
+name: "New Device / Silicon Intake (新芯片或新机型接入申请)"
+description: "Propose a new SoC family in UniOHOS-Devices or register a sibling device under UniOHOS/devices (提交新芯片族或同芯新机型接入)"
+title: "[Device Intake] <Vendor> <Model> (<codename> / <SoC>)"
+labels: ["device-intake"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please read [`DEVICE-GUIDELINES.md`](https://github.com/UniOHOS/.github/blob/main/DEVICE-GUIDELINES.md) and [`LEGAL.md`](https://github.com/UniOHOS/.github/blob/main/LEGAL.md) before submitting.
+        提交前请先阅读《设备移植指南》与《开源合规准则》，请勿粘贴闭源二进制或未脱敏设备序列号。
+  - type: input
+    id: device_info
+    attributes:
+      label: "Device Name, Codename & SoC / 机型名称、代号与芯片型号"
+      placeholder: "e.g., Xiaomi 14 (houji / SM8650) or a sibling XRING O1 tablet"
+    validations:
+      required: true
+  - type: dropdown
+    id: target_stage
+    attributes:
+      label: "Current Engineering Stage / 当前实测工程阶段"
+      options:
+        - "Stage 0: Early Bring-up (misc / USB ACM early log + rollback verified)"
+        - "Stage 1: Minimal Boot (GKI ABI 0-drift + Approach A switch_root + hdc shell)"
+        - "Stage 2: Graphical Bring-up (DRM/KMS display + open-source Mesa PanVK/Turnip)"
+        - "Stage 3: Hardware Adaptation (Sidecar + GPU + VPU/Audio/RIL + AnCo + device.yaml)"
+        - "Stage 4: Daily-Driver Ready (SELinux Enforcing=1 + <1% CPU standby + stability green)"
+    validations:
+      required: true
+  - type: textarea
+    id: kernel_gpu_summary
+    attributes:
+      label: "Kernel Version, Graphics Path & Sanitized Evidence / 内核版本、图形路径与脱敏实测摘要"
+      placeholder: "Linux 6.x GKI version, DTB source status, sanitized dmesg/hilog summary..."
+    validations:
+      required: true
+  - type: checkboxes
+    id: legal_pledge
+    attributes:
+      label: "Compliance Attestation / 开源合规确认"
+      options:
+        - label: "Zero proprietary binaries (.so/.ko/.img/.ta/.dtb) and zero device PII (SN/IMEI/MAC) are included (零闭源二进制、零隐私串号)."
+          required: true
+        - label: "Critical modem/calibration/persist partitions are kept read-only (关键基带与校准分区保持只读保护)."
+          required: true
