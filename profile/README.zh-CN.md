@@ -42,7 +42,7 @@
 
 为保持核心平台仓库长期简洁清晰，同时便于各芯片与机型团队独立协作，社区采用 **双组织结构**：
 
-1. **[`UniOHOS`](https://github.com/UniOHOS)（核心平台组织，7 个核心与插件仓库）**：存放跨芯片通用运行态、本地构建与合成工具、GKI 内核校验工具箱、机型总索引、可选多协议独立插件集合、双语文档站与社区规范。
+1. **[`UniOHOS`](https://github.com/UniOHOS)（核心平台组织，8 个核心、恢复与插件仓库）**：存放跨芯片通用运行态、跨芯片恢复核心引擎、本地构建与合成工具、GKI 内核校验工具箱、机型总索引、可选多协议独立插件集合、双语文档站与社区规范。
 2. **[`UniOHOS-Devices`](https://github.com/UniOHOS-Devices)（独立设备与芯片移植组织）**：专门存放具体芯片平台的用户态硬件适配仓（`<厂商>-<芯片>-bsp`，`Apache-2.0`）与纯源码内核/设备树仓（`<厂商>-<芯片>-kernel`，`GPL-2.0-only`），按芯片族独立授权维护团队。同款芯片下的多台设备（如手机与平板）共享同一份 `bsp`（靠 `profiles/<厂商>/<代号>/` 区分板级配置）与同一份 `kernel`（靠多份设备树区分硬件），无需切分分叉分支。
 
 ---
@@ -68,6 +68,7 @@
 | [`UniOHOS/gki-sdk`](https://github.com/UniOHOS/gki-sdk) | `MIT` | 零外部依赖纯 Python GKI 6.x 内核 ABI/KMI/KCFI/BTF/DTB 离线校验工具箱。 |
 | [`UniOHOS/devices`](https://github.com/UniOHOS/devices) | `Apache-2.0` | 支持机型登记索引与设备配置文件清单。 |
 | [`UniOHOS/plugin`](https://github.com/UniOHOS/plugin) | 多协议独立授权 | 按子目录独立编译授权的可选扩展插件集合。 |
+| [`UniOHOS/recovery`](https://github.com/UniOHOS/recovery) | `Apache-2.0` | 跨芯片通用图形恢复核心引擎、`HDC Sideload`、`Fastbootd` 与双协议启动控制。 |
 
 各具体芯片平台的硬件适配仓（`*-bsp`）与内核/设备树仓（`*-kernel`）独立托管于 **[`UniOHOS-Devices`](https://github.com/UniOHOS-Devices)**，各已适配机型的硬件详情与状态清单请查看 [`UniOHOS/devices`](https://github.com/UniOHOS/devices)。如需提交新芯片族或新机型移植，请阅读 [`DEVICE-GUIDELINES.zh-CN.md`](https://github.com/UniOHOS/.github/blob/main/DEVICE-GUIDELINES.zh-CN.md) 并在 [`UniOHOS/.github`](https://github.com/UniOHOS/.github/issues) 提交 **New Device Intake** Issue。
 
