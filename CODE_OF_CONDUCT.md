@@ -4,9 +4,13 @@
 
 ## Our Pledge
 
-UniOHOS is an engineering-first, welcoming open-source community aligned with Contributor Covenant v2.1. Debate technical trade-offs rigorously using reproducible logs, kernel UAPI specifications, and objective measurements — never personal attacks.
+UniOHOS is an engineering-first open-source community aligned with Contributor Covenant v2.1. Keep technical discussions constructive and grounded in reproducible logs, kernel UAPI specifications, and objective measurements — never personal attacks.
 
 ## Community Engineering Guidelines
 
-1. **Never Share Proprietary Firmware or Dumps**: Do not post links to proprietary ROM dumps, extracted vendor `.so`/`.ko`/`.ta` blobs, or leaked OEM SDKs in Issues, PRs, or discussions.
-2. **Zero PII in Diagnostic Logs**: Sanitize all serial numbers, IMEIs, MAC addresses, BSSIDs, and personal workstation paths before sharing `dmesg`, `hilog`, or crash dumps.
+1. **Never Share Proprietary Firmware or Dumps**: Do not post links to proprietary ROM dumps, extracted vendor `.so`/`.ko`/`.ta` blobs, or leaked OEM SDKs in Issues, PRs, or Discussions.
+2. **Zero PII in Diagnostic Logs**: Mask serial numbers, IMEIs, MAC addresses, BSSIDs, and personal workstation paths before sharing `dmesg`, `hilog`, or crash dumps.
+
+## Enforcement & Reporting
+
+Instances of abusive, harassing, or otherwise unacceptable behavior may be reported privately to organization maintainers via [`UniOHOS/.github/security/advisories/new`](https://github.com/UniOHOS/.github/security/advisories/new) (mark the title with `[Conduct]`). Maintainers will review reports confidentially and take fair corrective action in line with Contributor Covenant v2.1.

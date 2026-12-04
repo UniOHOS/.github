@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: "Q&A & Community Discussions (社区讨论与答疑)"
+    url: "https://github.com/UniOHOS/.github/discussions"
+    about: "Ask porting questions, share progress, or discuss architecture proposals."
+  - name: "Security & Private Compliance Reports (安全漏洞与私密合规反馈)"
+    url: "https://github.com/UniOHOS/.github/security/advisories/new"
+    about: "Privately report security vulnerabilities, PII leaks, or IP/conduct notices."

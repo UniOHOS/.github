@@ -12,7 +12,7 @@ body:
     id: device_info
     attributes:
       label: "Device Name, Codename & SoC / 机型名称、代号与芯片型号"
-      placeholder: "e.g., Xiaomi 14 (houji / SM8650) or a sibling XRING O1 tablet"
+      placeholder: "e.g., Huawei Qingyun L420x (qingyun-l420x / Kirin 9000C) or Xiaomi 13 (fuxi / SM8550)"
     validations:
       required: true
   - type: dropdown
@@ -20,18 +20,18 @@ body:
     attributes:
       label: "Current Engineering Stage / 当前实测工程阶段"
       options:
-        - "Stage 0: Early Bring-up (misc / USB ACM early log + rollback verified)"
-        - "Stage 1: Minimal Boot (GKI ABI 0-drift + Approach A switch_root + hdc shell)"
-        - "Stage 2: Graphical Bring-up (DRM/KMS display + open-source Mesa PanVK/Turnip)"
-        - "Stage 3: Hardware Adaptation (Sidecar + GPU + VPU/Audio/RIL + AnCo + device.yaml)"
-        - "Stage 4: Daily-Driver Ready (SELinux Enforcing=1 + <1% CPU standby + stability green)"
+        - "Stage 0: Early Bring-up (early kernel/PID1 log + rollback verified)"
+        - "Stage 1: Minimal Boot (rootfs mounted + shell / hdc working)"
+        - "Stage 2: Graphical Bring-up (DRM/KMS display + input + open-source Mesa / CPU rendering)"
+        - "Stage 3: Hardware Adaptation (GPU/media/audio/peripherals + validated device.yaml)"
+        - "Stage 4: Daily-Driver Ready (SELinux Enforcing=1 + low-power sleep + stability green)"
     validations:
       required: true
   - type: textarea
     id: kernel_gpu_summary
     attributes:
       label: "Kernel Version, Graphics Path & Sanitized Evidence / 内核版本、图形路径与脱敏实测摘要"
-      placeholder: "Linux 6.x GKI version, DTB source status, sanitized dmesg/hilog summary..."
+      placeholder: "Linux 6.x version, DeviceTree/ACPI status, sanitized dmesg/hilog summary..."
     validations:
       required: true
   - type: checkboxes
@@ -39,7 +39,7 @@ body:
     attributes:
       label: "Compliance Attestation / 开源合规确认"
       options:
-        - label: "Zero proprietary binaries (.so/.ko/.img/.ta/.dtb) and zero device PII (SN/IMEI/MAC) are included (零闭源二进制、零隐私串号)."
+        - label: "Zero proprietary binaries (.so/.ko/.img/.ta/.dtb/.aml) and zero device PII (SN/IMEI/MAC) are included (零闭源二进制、零隐私串号)."
           required: true
-        - label: "Critical modem/calibration/persist partitions are kept read-only (关键基带与校准分区保持只读保护)."
+        - label: "Where applicable (cellular/embedded targets), critical modem/calibration/persist partitions remain read-only (如设备含基带或校准分区，已确认保持只读保护)."
           required: true

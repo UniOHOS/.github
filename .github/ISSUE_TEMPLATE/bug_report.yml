@@ -6,8 +6,8 @@ body:
   - type: input
     id: repo_and_device
     attributes:
-      label: "Repository, Commit/Tag & Device / 所属仓库、版本标签与测试机型"
-      placeholder: "e.g., UniOHOS-Devices/xiaomi-xring-o1-bsp @ v0.1.0 on Xiaomi 15S Pro (dijun, Stage 4)"
+      label: "Repository, Commit/Tag & Device / 所属仓库、提交版本与测试机型"
+      placeholder: "e.g., UniOHOS-Devices/xiaomi-xring-o1-bsp @ main on Xiaomi 15S Pro (dijun, Stage 3)"
     validations:
       required: true
   - type: textarea
